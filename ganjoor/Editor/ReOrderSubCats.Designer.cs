@@ -43,6 +43,7 @@
             this.btnSaveOrder = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.btnMoveToCat = new System.Windows.Forms.ToolStripButton();
+            this.btnMoveAllPoems = new System.Windows.Forms.ToolStripButton();
             ((System.ComponentModel.ISupportInitialize)(this.grdMain)).BeginInit();
             this.stsBar.SuspendLayout();
             this.tlbrMain.SuspendLayout();
@@ -159,7 +160,8 @@
             this.btnMoveDown,
             this.btnSaveOrder,
             this.toolStripSeparator1,
-            this.btnMoveToCat});
+            this.btnMoveToCat,
+            this.btnMoveAllPoems});
             this.tlbrMain.Location = new System.Drawing.Point(0, 0);
             this.tlbrMain.Name = "tlbrMain";
             this.tlbrMain.Size = new System.Drawing.Size(676, 25);
@@ -191,6 +193,13 @@
             this.btnMoveToCat.Size = new System.Drawing.Size(108, 22);
             this.btnMoveToCat.Text = "انتقال به بخش دیگر";
             this.btnMoveToCat.Click += new System.EventHandler(this.btnMoveToCat_Click);
+            // 
+            // btnMoveAllPoems
+            // 
+            this.btnMoveAllPoems.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.btnMoveAllPoems.Name = "btnMoveAllPoems";
+            this.btnMoveAllPoems.Text = "انتقال اشعار همهٔ زیربخش‌ها";
+            this.btnMoveAllPoems.Click += new System.EventHandler(this.btnMoveAllPoems_Click);
             // 
             // ReOrderSubCats
             // 
@@ -233,5 +242,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripButton btnMoveToCat;
+        private System.Windows.Forms.ToolStripButton btnMoveAllPoems;
     }
 }

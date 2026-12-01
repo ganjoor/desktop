@@ -47,6 +47,7 @@ namespace ganjoor
                 grdMain.Rows[rowIndex].Cells[ClmnTitle].Value = Cat._Text;
             }
             grdMain.ResumeLayout();
+            btnMoveAllPoems.Enabled = Cats.Count > 0 && Settings.Default.LastCat > 0;
             lblCatCount.Text = String.Format("{0} بخش", grdMain.RowCount);
         }
 
@@ -178,6 +179,29 @@ namespace ganjoor
                 _db.SetCatID(CatID, -CatID);
             }
             _db.CommitBatchOperation();
+        }
+
+        private void btnMoveAllPoems_Click(object sender, EventArgs e)
+        {
+            int catId = Settings.Default.LastCat;
+            GanjoorCat cat = _db.GetCategory(catId);
+            if (cat == null || grdMain.RowCount == 0)
+                return;
+
+            if (MessageBox.Show(this, String.Format("همهٔ اشعار زیربخش‌های «{0}» (در تمام سطوح) به همین بخش منتقل و همهٔ زیربخش‌ها حذف خواهند شد. آیا اطمینان دارید؟", cat._Text),
+                "تأیید انتقال اشعار", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                _db.MoveAllSubcategoryPoems(catId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "خطا در انتقال اشعار", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            LoadGridData();
         }
 
         private void btnMoveToCat_Click(object sender, EventArgs e)

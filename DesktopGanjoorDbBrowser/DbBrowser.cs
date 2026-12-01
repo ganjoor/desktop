@@ -2199,6 +2199,31 @@ namespace ganjoor
             CommitBatchOperation();
             return true;
         }
+        public int MoveAllSubcategoryPoems(int catId)
+        {
+            if (!Connected || catId <= 0 || GetCategory(catId) == null)
+                throw new InvalidOperationException("بخش جاری معتبر نیست.");
+
+            using (SQLiteTransaction transaction = _con.BeginTransaction())
+            using (SQLiteCommand cmd = new SQLiteCommand(_con))
+            {
+                cmd.Transaction = transaction;
+                cmd.Parameters.AddWithValue("@cat", catId);
+                const string descendants = "WITH RECURSIVE descendants(id) AS (SELECT id FROM cat WHERE parent_id = @cat AND id <> @cat UNION SELECT cat.id FROM cat JOIN descendants ON cat.parent_id = descendants.id WHERE cat.id <> @cat) ";
+                // Never remove a category referenced as a poet's root.
+                cmd.CommandText = descendants + "SELECT COUNT(*) FROM poet WHERE cat_id IN (SELECT id FROM descendants)";
+                if (Convert.ToInt32(cmd.ExecuteScalar()) != 0)
+                    throw new InvalidOperationException("یکی از زیربخش‌ها بخش اصلی یک شاعر است.");
+
+                cmd.CommandText = descendants + "UPDATE poem SET cat_id = @cat WHERE cat_id IN (SELECT id FROM descendants)";
+                int moved = cmd.ExecuteNonQuery();
+                cmd.CommandText = descendants + "DELETE FROM cat WHERE id IN (SELECT id FROM descendants)";
+                cmd.ExecuteNonQuery();
+                transaction.Commit();
+                return moved;
+            }
+        }
+
         public void DeleteCat(int CatID)
         {
             BeginBatchOperation();
